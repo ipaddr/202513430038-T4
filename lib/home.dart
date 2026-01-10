@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:safe_button/emergency_service.dart';
+import 'package:safe_button/login.dart';
 import 'package:safe_button/settings.dart';
 import 'wa_storage.dart';
 
@@ -12,7 +14,9 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool _loadingEmergency = false;
+  bool _loggingOut = false;
 
+  // Kirim pesan darurat
   Future<void> _sendEmergency() async {
     setState(() => _loadingEmergency = true);
 
@@ -37,6 +41,28 @@ class _HomeState extends State<Home> {
     }
   }
 
+  // Logout dari Firebase
+  Future<void> _logout() async {
+    setState(() => _loggingOut = true);
+
+    try {
+      await FirebaseAuth.instance.signOut();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const Login(),
+        ),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Logout gagal: $e')),
+      );
+    } finally {
+      setState(() => _loggingOut = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,6 +70,15 @@ class _HomeState extends State<Home> {
       appBar: AppBar(
         title: const Text('Home'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: _loggingOut
+                ? const CircularProgressIndicator(color: Colors.white)
+                : const Icon(Icons.logout),
+            onPressed: _loggingOut ? null : _logout,
+            tooltip: 'Logout',
+          ),
+        ],
       ),
       body: Center(
         child: Padding(
