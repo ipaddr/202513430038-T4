@@ -48,6 +48,8 @@ class _HomeState extends State<Home> {
     try {
       await FirebaseAuth.instance.signOut();
 
+      await WAStorage.clearNumber();
+
       Navigator.push(
         context,
         MaterialPageRoute(

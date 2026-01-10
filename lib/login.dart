@@ -60,46 +60,57 @@ class _LoginState extends State<Login> {
           children: [
 
             const Text(
-              'Firebase Login Test',
+              'Login Safe Button',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.white,
+                fontSize: 32,
                 fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 40),
 
             TextField(
               controller: emailController,
               keyboardType: TextInputType.emailAddress,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Email',
-                labelStyle: TextStyle(color: Colors.white70),
-                border: OutlineInputBorder(),
+                labelStyle: TextStyle(color: Colors.grey),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12)
+                ),
               ),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
 
             TextField(
               controller: passwordController,
               obscureText: true,
               style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Password',
-                labelStyle: TextStyle(color: Colors.white70),
-                border: OutlineInputBorder(),
+                labelStyle: TextStyle(color: Colors.grey),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 30),
 
             SizedBox(
               width: double.infinity,
-              height: 50,
+              height: 55,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
                 onPressed: loading ? null : loginTest,
                 child: loading
                     ? const CircularProgressIndicator(color: Colors.white)
@@ -107,11 +118,13 @@ class _LoginState extends State<Login> {
               ),
             ),
 
+            const SizedBox(height: 16),
+
             Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    "Sudah mempunyai akun? ",
+                    "Belum memiliki akun? ",
                     style: TextStyle(color: Colors.white),
                   ),
                   GestureDetector(
@@ -124,7 +137,7 @@ class _LoginState extends State<Login> {
                       );
                     },
                     child: const Text(
-                      'Login',
+                      'Register',
                       style: TextStyle(
                         color: Colors.blue,
                         fontWeight: FontWeight.bold,
