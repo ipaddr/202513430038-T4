@@ -1,5 +1,5 @@
 # 202513430038-T4
-Repo Grup 4a# 📱 Safe Button App
+Repo Grup 4# 📱 Safe Button App
 
 ## 📄 Deskripsi Proyek
 **Safe Button App** adalah aplikasi mobile berbasis Android yang dirancang untuk membantu pengguna dalam kondisi darurat. Aplikasi ini memungkinkan pengguna mengirimkan **pesan darurat berisi lokasi (alamat atau koordinat GPS)** ke **nomor telepon tujuan** yang telah ditentukan sebelumnya.
@@ -34,22 +34,6 @@ Aplikasi ini dikembangkan **menggunakan Firebase** untuk autentikasi user, dan m
 - **Penyimpanan Lokal:** SharedPreferences
 - **Penyimpanan Cloud:** Firebase
 - **Build System:** Gradle (Kotlin DSL)
-
----
-
-## 📂 Struktur Proyek
-app
-├── src
-│ └── main
-│ ├── java/com/example/safebutton
-│ │ ├── MainActivity.kt
-│ │ └── SettingsActivity.kt
-│ ├── res
-│ │ └── layout
-│ │ ├── activity_main.xml
-│ │ └── activity_settings.xml
-│ └── AndroidManifest.xml
-└── build.gradle.kts
 
 ---
 
