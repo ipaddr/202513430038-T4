@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "1068137158786",
+    "firebase_url": "https://savebutton-de012-default-rtdb.firebaseio.com",
+    "project_id": "savebutton-de012",
+    "storage_bucket": "savebutton-de012.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1068137158786:android:e32165d11f1e371c9d3c9b",
+        "android_client_info": {
+          "package_name": "com.example.safe_button"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9hE-cGbcKKbHqcTqG-9tX1IceToUK8b0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1068137158786:android:d6b086de8939e35d9d3c9b",
+        "android_client_info": {
+          "package_name": "com.example.savebutton"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9hE-cGbcKKbHqcTqG-9tX1IceToUK8b0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
